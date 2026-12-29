@@ -1,0 +1,23 @@
+{
+  // Qryptoe Cryptographic Notices — Cloudflare Worker "qryptoe-notices".
+  // Run "python3 scripts/sync-assets.py" before deploying so ./assets matches ./notices.
+  // Static assets are served directly, except /notices/api/* which runs the Worker first.
+  // Secrets are not stored here. STATS_TOKEN is a Worker secret set by the owner.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "qryptoe-notices",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/notices/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "COPY_COUNTS", "id": "e16f5900a08c47e7a8435b240b889eb4" }
+  ],
+  "routes": [
+    { "pattern": "qryptoe.com/notices", "zone_name": "qryptoe.com" },
+    { "pattern": "qryptoe.com/notices/*", "zone_name": "qryptoe.com" }
+  ]
+}

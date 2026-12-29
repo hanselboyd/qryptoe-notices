@@ -1,0 +1,167 @@
+[
+  {
+    "id": "QRYP-2026-001",
+    "version": "1.1",
+    "published_at": "2026-12-28",
+    "reviewed_next": "2027-Q1",
+    "verdict": "NO CHANGE",
+    "title": "Module-Lattice Quantum Algorithm Clarification",
+    "category": "Cryptanalysis",
+    "summary": "A widely discussed research paper proposed quantum algorithms targeting specific module-lattice problems. Independent cryptographic review (Trail of Bits, December 2026) found that the results do not break standardized lattice-based cryptography (FIPS 203/204) today. Asked whether the results break ML-KEM, ML-DSA, or FN-DSA, Trail of Bits answered \"Not yet\", said their key strengths should be reassessed, and recommended no immediate action.",
+    "applies_if": [
+      "Leadership or a customer asks whether ML-KEM or ML-DSA just failed",
+      "You are evaluating NIST FIPS 203 or FIPS 204 for TLS, PKI, or code-signing migration"
+    ],
+    "action_required": "No engineering change required. Keep existing PQC migration schedules intact.",
+    "board_line": "Per December 2026 independent review (Trail of Bits) of the module-lattice paper, no practical break affects NIST-standardized lattice schemes (FIPS 203/204). Our PQC roadmap remains unchanged.",
+    "sources": [
+      {
+        "label": "Trail of Bits: Answering your questions about Anthropic's lattice cryptography results (Dec 1, 2026)",
+        "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+      }
+    ],
+    "amendments": [
+      {
+        "date": "2026-12-28",
+        "version": "1.1",
+        "note": "Revised the summary to reflect Trail of Bits' full position: no break today, key strengths should be reassessed, and no immediate action is recommended."
+      }
+    ],
+    "safe_to_ignore": true,
+    "ignore_reason": "Does not break standardized lattice-based schemes (FIPS 203/204).",
+    "canonical_text": "{\"action_required\":\"No engineering change required. Keep existing PQC migration schedules intact.\",\"amendments\":[{\"date\":\"2026-12-28\",\"note\":\"Revised the summary to reflect Trail of Bits' full position: no break today, key strengths should be reassessed, and no immediate action is recommended.\",\"version\":\"1.1\"}],\"applies_if\":[\"Leadership or a customer asks whether ML-KEM or ML-DSA just failed\",\"You are evaluating NIST FIPS 203 or FIPS 204 for TLS, PKI, or code-signing migration\"],\"board_line\":\"Per December 2026 independent review (Trail of Bits) of the module-lattice paper, no practical break affects NIST-standardized lattice schemes (FIPS 203/204). Our PQC roadmap remains unchanged.\",\"category\":\"Cryptanalysis\",\"id\":\"QRYP-2026-001\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"Trail of Bits: Answering your questions about Anthropic's lattice cryptography results (Dec 1, 2026)\",\"url\":\"https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/\"}],\"summary\":\"A widely discussed research paper proposed quantum algorithms targeting specific module-lattice problems. Independent cryptographic review (Trail of Bits, December 2026) found that the results do not break standardized lattice-based cryptography (FIPS 203/204) today. Asked whether the results break ML-KEM, ML-DSA, or FN-DSA, Trail of Bits answered \\\"Not yet\\\", said their key strengths should be reassessed, and recommended no immediate action.\",\"title\":\"Module-Lattice Quantum Algorithm Clarification\",\"verdict\":\"NO CHANGE\",\"version\":\"1.1\"}",
+    "sha256": "c4722ba6606ce4c86d147a6b6ae0c71fa1f31e8cd9fc2858da918c8bc34f9e95"
+  },
+  {
+    "id": "QRYP-2027-001",
+    "version": "1.1",
+    "published_at": "2026-12-28",
+    "reviewed_next": "2027-Q2",
+    "verdict": "WATCH",
+    "title": "NSA CNSA 2.0: 2027 Support Milestone Begins",
+    "category": "Standards & Deadlines",
+    "summary": "Starting in 2027, new commercial national security systems must support quantum-resistant algorithms under NSA CNSA 2.0, with software and firmware signing exclusive-use requirements taking effect January 1, 2027. Legacy equipment transitions run through 2030, ahead of full target alignment by 2035.",
+    "applies_if": [
+      "You sell software, firmware, or network appliances to federal or defense buyers",
+      "Customer procurement questionnaires reference NSA CNSA 2.0 timelines"
+    ],
+    "action_required": "Confirm vendor PQC support timelines and document where software/firmware signing keys live in your environment.",
+    "board_line": "NSA CNSA 2.0 support milestones for new commercial national security systems begin in 2027, including software and firmware signing. We are confirming vendor roadmaps and assessing signing-key inventory exposure.",
+    "sources": [
+      {
+        "label": "The Quantum Insider: Post-Quantum Migration Timelines (May 2026) — January 1, 2027 software and firmware signing exclusive-use requirement; 2035 full quantum resistance for national security systems",
+        "url": "https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/"
+      },
+      {
+        "label": "Greymatter: Federal Post-Quantum Schedule & CNSA 2.0 Dates (Dec 2026) — 2027 support requirement for new commercial national security systems; 2030 legacy phase-out",
+        "url": "https://greymatter.io/blog/federal-post-quantum-schedule/"
+      }
+    ],
+    "amendments": [
+      {
+        "date": "2026-12-28",
+        "version": "1.1",
+        "note": "Reordered and relabeled the sources to show which site supports each CNSA 2.0 date."
+      }
+    ],
+    "safe_to_ignore": false,
+    "ignore_reason": "",
+    "canonical_text": "{\"action_required\":\"Confirm vendor PQC support timelines and document where software/firmware signing keys live in your environment.\",\"amendments\":[{\"date\":\"2026-12-28\",\"note\":\"Reordered and relabeled the sources to show which site supports each CNSA 2.0 date.\",\"version\":\"1.1\"}],\"applies_if\":[\"You sell software, firmware, or network appliances to federal or defense buyers\",\"Customer procurement questionnaires reference NSA CNSA 2.0 timelines\"],\"board_line\":\"NSA CNSA 2.0 support milestones for new commercial national security systems begin in 2027, including software and firmware signing. We are confirming vendor roadmaps and assessing signing-key inventory exposure.\",\"category\":\"Standards & Deadlines\",\"id\":\"QRYP-2027-001\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"The Quantum Insider: Post-Quantum Migration Timelines (May 2026) — January 1, 2027 software and firmware signing exclusive-use requirement; 2035 full quantum resistance for national security systems\",\"url\":\"https://thequantuminsider.com/2026/05/08/post-quantum-migration-timelines-government-industry-impact/\"},{\"label\":\"Greymatter: Federal Post-Quantum Schedule & CNSA 2.0 Dates (Dec 2026) — 2027 support requirement for new commercial national security systems; 2030 legacy phase-out\",\"url\":\"https://greymatter.io/blog/federal-post-quantum-schedule/\"}],\"summary\":\"Starting in 2027, new commercial national security systems must support quantum-resistant algorithms under NSA CNSA 2.0, with software and firmware signing exclusive-use requirements taking effect January 1, 2027. Legacy equipment transitions run through 2030, ahead of full target alignment by 2035.\",\"title\":\"NSA CNSA 2.0: 2027 Support Milestone Begins\",\"verdict\":\"WATCH\",\"version\":\"1.1\"}",
+    "sha256": "aa8f513ab00cc8eadfa6836793df5cf4612ab4799e4efad7437034bfb804418b"
+  },
+  {
+    "id": "QRYP-2027-002",
+    "version": "1.1",
+    "published_at": "2026-12-28",
+    "reviewed_next": "2027-04",
+    "verdict": "WATCH",
+    "title": "CISA CBOM Minimum Elements Due March 19, 2027",
+    "category": "Compliance & Inventory",
+    "summary": "Under Executive Order 14412 (June 22, 2026), CISA is scheduled to release public guidance on the minimum elements of a Cryptographic Bill of Materials (CBOM) by March 19, 2027. Early alignment reduces rework for teams already tracking cryptographic inventories under PCI DSS v4.0.1 requirement 12.3.3.",
+    "applies_if": [
+      "You maintain a CycloneDX CBOM or PCI DSS v4.0.1 12.3.3 cryptographic inventory",
+      "You supply software, APIs, or payment infrastructure to regulated banks or federal agencies"
+    ],
+    "action_required": "Track the March 19, 2027 CISA publication and compare its required fields against your current inventory schema.",
+    "board_line": "CISA is scheduled to publish minimum CBOM elements on March 19, 2027 under Executive Order 14412. We are preparing our existing cryptographic inventory to map cleanly to those fields once released.",
+    "sources": [
+      {
+        "label": "Greymatter: Federal Post-Quantum Schedule & EO 14412 Deadlines (Dec 2026) — Executive Order 14412 (June 22, 2026) and CISA CBOM minimum elements guidance due March 19, 2027",
+        "url": "https://greymatter.io/blog/federal-post-quantum-schedule/"
+      },
+      {
+        "label": "Qryptoe: PCI DSS v4.0.1 Req. 12.3.3 cryptographic inventory reference",
+        "url": "https://qryptoe.com/"
+      }
+    ],
+    "amendments": [
+      {
+        "date": "2026-12-28",
+        "version": "1.1",
+        "note": "Relabeled the sources to show that Greymatter supports the CISA date and Qryptoe supports the PCI DSS inventory point."
+      }
+    ],
+    "safe_to_ignore": false,
+    "ignore_reason": "",
+    "canonical_text": "{\"action_required\":\"Track the March 19, 2027 CISA publication and compare its required fields against your current inventory schema.\",\"amendments\":[{\"date\":\"2026-12-28\",\"note\":\"Relabeled the sources to show that Greymatter supports the CISA date and Qryptoe supports the PCI DSS inventory point.\",\"version\":\"1.1\"}],\"applies_if\":[\"You maintain a CycloneDX CBOM or PCI DSS v4.0.1 12.3.3 cryptographic inventory\",\"You supply software, APIs, or payment infrastructure to regulated banks or federal agencies\"],\"board_line\":\"CISA is scheduled to publish minimum CBOM elements on March 19, 2027 under Executive Order 14412. We are preparing our existing cryptographic inventory to map cleanly to those fields once released.\",\"category\":\"Compliance & Inventory\",\"id\":\"QRYP-2027-002\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"Greymatter: Federal Post-Quantum Schedule & EO 14412 Deadlines (Dec 2026) — Executive Order 14412 (June 22, 2026) and CISA CBOM minimum elements guidance due March 19, 2027\",\"url\":\"https://greymatter.io/blog/federal-post-quantum-schedule/\"},{\"label\":\"Qryptoe: PCI DSS v4.0.1 Req. 12.3.3 cryptographic inventory reference\",\"url\":\"https://qryptoe.com/\"}],\"summary\":\"Under Executive Order 14412 (June 22, 2026), CISA is scheduled to release public guidance on the minimum elements of a Cryptographic Bill of Materials (CBOM) by March 19, 2027. Early alignment reduces rework for teams already tracking cryptographic inventories under PCI DSS v4.0.1 requirement 12.3.3.\",\"title\":\"CISA CBOM Minimum Elements Due March 19, 2027\",\"verdict\":\"WATCH\",\"version\":\"1.1\"}",
+    "sha256": "723ed066babf3b7ea85ccc3c5cd9b7e3271b4fe4680306a979f62651e95d88ad"
+  },
+  {
+    "id": "QRYP-2026-002",
+    "version": "1.0",
+    "published_at": "2026-12-28",
+    "reviewed_next": "2027-Q1",
+    "verdict": "WATCH",
+    "title": "Microsoft and Meta accelerate PQC migration targets",
+    "category": "Vendor Roadmaps",
+    "summary": "Both companies target end-2027 for defined PQC transitions or mitigations. These are vendor roadmaps, not universal deadlines or evidence of a deployed cryptographic break.",
+    "applies_if": [
+      "You depend on affected Microsoft or Meta products and services.",
+      "You manage classical public-key cryptographic dependencies, authentication, PKI or signing infrastructure."
+    ],
+    "action_required": "Review product-specific vendor roadmaps, identify cryptographic dependencies and evaluate migration priorities according to actual exposure and applicable requirements.",
+    "board_line": "Review vendor PQC roadmaps and inventory dependencies; retain a risk-based migration plan. The new 2027 targets are not binding customer deadlines.",
+    "sources": [
+      {
+        "label": "Microsoft, December 18, 2026",
+        "url": "https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline"
+      },
+      {
+        "label": "Meta Engineering, December 21, 2026",
+        "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/"
+      }
+    ],
+    "amendments": [],
+    "safe_to_ignore": false,
+    "ignore_reason": "",
+    "canonical_text": "{\"action_required\":\"Review product-specific vendor roadmaps, identify cryptographic dependencies and evaluate migration priorities according to actual exposure and applicable requirements.\",\"amendments\":[],\"applies_if\":[\"You depend on affected Microsoft or Meta products and services.\",\"You manage classical public-key cryptographic dependencies, authentication, PKI or signing infrastructure.\"],\"board_line\":\"Review vendor PQC roadmaps and inventory dependencies; retain a risk-based migration plan. The new 2027 targets are not binding customer deadlines.\",\"category\":\"Vendor Roadmaps\",\"id\":\"QRYP-2026-002\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"Microsoft, December 18, 2026\",\"url\":\"https://news.microsoft.com/microsoft-responds/2026/12/18/microsoft-responds-to-ai-advances-with-an-accelerated-post-quantum-cryptography-timeline\"},{\"label\":\"Meta Engineering, December 21, 2026\",\"url\":\"https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/\"}],\"summary\":\"Both companies target end-2027 for defined PQC transitions or mitigations. These are vendor roadmaps, not universal deadlines or evidence of a deployed cryptographic break.\",\"title\":\"Microsoft and Meta accelerate PQC migration targets\",\"verdict\":\"WATCH\",\"version\":\"1.0\"}",
+    "sha256": "965f17202166e8386979f3f87331e4f84ad97ebcd0c13fd87fedb70b888cd84b"
+  },
+  {
+    "id": "QRYP-2026-003",
+    "version": "1.0",
+    "published_at": "2026-12-28",
+    "reviewed_next": "2027-Q1 or upon material OCA guidance changes",
+    "verdict": "ACT NOW",
+    "title": "EV charging: OCA recommends phasing out P-256",
+    "category": "Sector Security Guidance",
+    "summary": "OCA advises affected OCPP deployments to phase out P-256 and comparable standalone curves. P-384 is interim, not PQC. No P-256 compromise or certification change is established by this advisory.",
+    "applies_if": [
+      "You manufacture, manage or operate EV charging infrastructure.",
+      "You use OCPP 2.0.1, OCPP 2.1 or OCPP 1.6 with its Security Whitepaper and rely on affected standalone classical elliptic curves."
+    ],
+    "action_required": "Inventory affected cryptographic dependencies, coordinate a tested interim migration and prepare a separate PQC roadmap. Maintain interoperability, certificate validation, encryption and operational continuity. P-384 is an interim classical mitigation, not quantum-resistant cryptography.\n\nACT NOW applies specifically to affected OCPP environments and means beginning assessment and coordinated migration planning, not emergency shutdown or indiscriminate algorithm replacement.",
+    "board_line": "For affected OCPP deployments, inventory standalone legacy curves, coordinate a tested interim migration and plan PQC. Do not disable working security controls prematurely.",
+    "sources": [
+      {
+        "label": "Open Charge Alliance, OCA-SecAdv-2026-001, December 18, 2026",
+        "url": "https://openchargealliance.org/oca-security-advisory-phase-out-of-p-256-in-ocpp-implementations/"
+      }
+    ],
+    "amendments": [],
+    "safe_to_ignore": false,
+    "ignore_reason": "",
+    "canonical_text": "{\"action_required\":\"Inventory affected cryptographic dependencies, coordinate a tested interim migration and prepare a separate PQC roadmap. Maintain interoperability, certificate validation, encryption and operational continuity. P-384 is an interim classical mitigation, not quantum-resistant cryptography.\\n\\nACT NOW applies specifically to affected OCPP environments and means beginning assessment and coordinated migration planning, not emergency shutdown or indiscriminate algorithm replacement.\",\"amendments\":[],\"applies_if\":[\"You manufacture, manage or operate EV charging infrastructure.\",\"You use OCPP 2.0.1, OCPP 2.1 or OCPP 1.6 with its Security Whitepaper and rely on affected standalone classical elliptic curves.\"],\"board_line\":\"For affected OCPP deployments, inventory standalone legacy curves, coordinate a tested interim migration and plan PQC. Do not disable working security controls prematurely.\",\"category\":\"Sector Security Guidance\",\"id\":\"QRYP-2026-003\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"Open Charge Alliance, OCA-SecAdv-2026-001, December 18, 2026\",\"url\":\"https://openchargealliance.org/oca-security-advisory-phase-out-of-p-256-in-ocpp-implementations/\"}],\"summary\":\"OCA advises affected OCPP deployments to phase out P-256 and comparable standalone curves. P-384 is interim, not PQC. No P-256 compromise or certification change is established by this advisory.\",\"title\":\"EV charging: OCA recommends phasing out P-256\",\"verdict\":\"ACT NOW\",\"version\":\"1.0\"}",
+    "sha256": "8bc66c9deef63e62f1428016440f28ab562eacf9941604dedde91dbdb0324ca5"
+  }
+]

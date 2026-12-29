@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="dark" />
+  <title>Cryptographic Notices | Qryptoe</title>
+  <meta name="description" content="Source-verified verdicts on cryptanalysis claims, post-quantum standards, and federal deadlines." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230c1410%27/%3E%3Cpath d=%27M9 8h14v3H9zm0 6.5h14v3H9zm0 6.5h9v3H9z%27 fill=%27%23d6b67d%27/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://qryptoe.com/notices/" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Qryptoe notices home">
+        <span class="brand-mark">Qryptoe</span>
+        <span class="brand-sub">/ notices</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://qryptoe.com/">qryptoe.com</a>
+        <a href="#safe-to-ignore">Safe-to-Ignore Ledger</a>
+        <a href="https://qryptoe.com/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Cryptographic Notices</p>
+      <h1>Source-verified verdicts. Zero hype.</h1>
+      <p class="hero-sub">Dated, citable verdicts on cryptanalysis claims, post-quantum standards, and federal deadlines, each tied to its primary sources.</p>
+    </section>
+
+    <section class="controls" aria-label="Filter notices">
+      <div class="filters" role="group" aria-label="Verdict filter">
+        <button class="filter-btn active" type="button" data-verdict="ALL" aria-pressed="true">ALL</button>
+        <button class="filter-btn" type="button" data-verdict="NO CHANGE" aria-pressed="false">NO CHANGE</button>
+        <button class="filter-btn" type="button" data-verdict="WATCH" aria-pressed="false">WATCH</button>
+        <button class="filter-btn" type="button" data-verdict="ACT NOW" aria-pressed="false">ACT NOW</button>
+      </div>
+      <label class="visually-hidden" for="search-input">Search notices</label>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search ID, title, category, or summary…"
+        autocomplete="off"
+      />
+    </section>
+
+    <section id="notice-stack" class="stack" aria-live="polite" aria-label="Notices"></section>
+    <noscript><p class="empty-state">This page needs JavaScript to list notices. The notice data is available at <a href="./notices.json">notices.json</a>.</p></noscript>
+
+    <section id="safe-to-ignore" class="ledger-section">
+      <h2>Safe-to-Ignore Ledger</h2>
+      <p class="section-intro">Claims evaluated and stamped NO CHANGE, kept here so teams can answer questions quickly.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Date</th>
+              <th scope="col">Headline / Claim Evaluated</th>
+              <th scope="col">Why No Change</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-panel">
+      <p>Not sure where RSA, ECDSA, or legacy TLS lives in your stack? Qryptoe maps your systems into a CycloneDX CBOM and prioritized post-quantum migration roadmap—fixed scope, no private keys touched.</p>
+      <a class="cta-btn" href="https://qryptoe.com/">Book a 20-minute call</a>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Qryptoe · <a href="mailto:hello@qryptoe.com">hello@qryptoe.com</a> · <a href="tel:+15015644267">(501) 564-4267</a></span>
+      <span>Informational technical notices based on cited primary sources. Not legal or compliance advice.</span>
+    </footer>
+  </main>
+</body>
+</html>
