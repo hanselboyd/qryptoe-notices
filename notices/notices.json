@@ -163,5 +163,36 @@
     "ignore_reason": "",
     "canonical_text": "{\"action_required\":\"Inventory affected cryptographic dependencies, coordinate a tested interim migration and prepare a separate PQC roadmap. Maintain interoperability, certificate validation, encryption and operational continuity. P-384 is an interim classical mitigation, not quantum-resistant cryptography.\\n\\nACT NOW applies specifically to affected OCPP environments and means beginning assessment and coordinated migration planning, not emergency shutdown or indiscriminate algorithm replacement.\",\"amendments\":[],\"applies_if\":[\"You manufacture, manage or operate EV charging infrastructure.\",\"You use OCPP 2.0.1, OCPP 2.1 or OCPP 1.6 with its Security Whitepaper and rely on affected standalone classical elliptic curves.\"],\"board_line\":\"For affected OCPP deployments, inventory standalone legacy curves, coordinate a tested interim migration and plan PQC. Do not disable working security controls prematurely.\",\"category\":\"Sector Security Guidance\",\"id\":\"QRYP-2026-003\",\"published_at\":\"2026-12-28\",\"sources\":[{\"label\":\"Open Charge Alliance, OCA-SecAdv-2026-001, December 18, 2026\",\"url\":\"https://openchargealliance.org/oca-security-advisory-phase-out-of-p-256-in-ocpp-implementations/\"}],\"summary\":\"OCA advises affected OCPP deployments to phase out P-256 and comparable standalone curves. P-384 is interim, not PQC. No P-256 compromise or certification change is established by this advisory.\",\"title\":\"EV charging: OCA recommends phasing out P-256\",\"verdict\":\"ACT NOW\",\"version\":\"1.0\"}",
     "sha256": "8bc66c9deef63e62f1428016440f28ab562eacf9941604dedde91dbdb0324ca5"
+  },
+  {
+    "id": "QRYP-2026-004",
+    "version": "1.0",
+    "published_at": "2026-12-29",
+    "reviewed_next": "2027-01 or upon material FSC guidance changes",
+    "verdict": "WATCH",
+    "title": "South Korea advances financial-sector post-quantum migration.",
+    "category": "Sector Security Guidance",
+    "summary": "The FSC outlines phased PQC migration, standardized cryptographic inventories, infrastructure testing and digital asset protections. Detailed implementation rules remain pending.",
+    "applies_if": [
+      "You operate a financial institution or virtual asset service provider in South Korea.",
+      "You supply financial infrastructure, cryptographic products or technology services to affected South Korean institutions."
+    ],
+    "action_required": "Prepare or update cryptographic inventories, including third-party dependencies; identify critical systems; track the forthcoming sector roadmap and guidelines; and evaluate migration interoperability, performance and continuity. The FSC plans a joint public-private group in January 2027, an initial transition of essential virtual asset service-provider functions from Q4 2027 and broader relevant IT systems migration during 2028–2030. Treat these as planned milestones, not confirmed binding deadlines. Escalate if specific enforceable requirements or a verified operational cryptographic break materially change applicable risk.",
+    "board_line": "Financial institutions serving South Korea should prepare cryptographic inventories and migration plans ahead of forthcoming sector-specific guidance.",
+    "sources": [
+      {
+        "label": "Financial Services Commission (South Korea), December 28, 2026 — full announcement",
+        "url": "https://www.fsc.go.kr/eng/pr010101/88477?srchCtgry=&curPage=&srchKey=&srchText=&srchBeginDt=&srchEndDt="
+      },
+      {
+        "label": "Korea.net, December 28, 2026 — official FSC press release",
+        "url": "https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=2020509&insttCode=A260302&type=N"
+      }
+    ],
+    "amendments": [],
+    "safe_to_ignore": false,
+    "ignore_reason": "",
+    "canonical_text": "{\"action_required\":\"Prepare or update cryptographic inventories, including third-party dependencies; identify critical systems; track the forthcoming sector roadmap and guidelines; and evaluate migration interoperability, performance and continuity. The FSC plans a joint public-private group in January 2027, an initial transition of essential virtual asset service-provider functions from Q4 2027 and broader relevant IT systems migration during 2028–2030. Treat these as planned milestones, not confirmed binding deadlines. Escalate if specific enforceable requirements or a verified operational cryptographic break materially change applicable risk.\",\"amendments\":[],\"applies_if\":[\"You operate a financial institution or virtual asset service provider in South Korea.\",\"You supply financial infrastructure, cryptographic products or technology services to affected South Korean institutions.\"],\"board_line\":\"Financial institutions serving South Korea should prepare cryptographic inventories and migration plans ahead of forthcoming sector-specific guidance.\",\"category\":\"Sector Security Guidance\",\"id\":\"QRYP-2026-004\",\"published_at\":\"2026-12-29\",\"sources\":[{\"label\":\"Financial Services Commission (South Korea), December 28, 2026 — full announcement\",\"url\":\"https://www.fsc.go.kr/eng/pr010101/88477?srchCtgry=&curPage=&srchKey=&srchText=&srchBeginDt=&srchEndDt=\"},{\"label\":\"Korea.net, December 28, 2026 — official FSC press release\",\"url\":\"https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=2020509&insttCode=A260302&type=N\"}],\"summary\":\"The FSC outlines phased PQC migration, standardized cryptographic inventories, infrastructure testing and digital asset protections. Detailed implementation rules remain pending.\",\"title\":\"South Korea advances financial-sector post-quantum migration.\",\"verdict\":\"WATCH\",\"version\":\"1.0\"}",
+    "sha256": "02c9b0d329a4c3a3b35378ca115a4a86e2d235d6ca358b554ed18b5a82ef1e05"
   }
 ]
