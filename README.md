@@ -4,6 +4,20 @@ Source for the Cryptographic Notices portal at <https://qryptoe.com/notices/>, s
 
 The portal is a static, single-page site. The Worker adds one small server feature: a cookie-free copy counter under `/notices/api/`. Hosting stays on Workers (not Cloudflare Pages). The main site (`qryptoe-site`) and `qryptoe-navigation` are separate Workers and are not part of this repository.
 
+Notice text is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribute **Qryptoe** and link to the notice anchor, for example [https://qryptoe.com/notices/#QRYP-2026-001](https://qryptoe.com/notices/#QRYP-2026-001). See [LICENSE](LICENSE).
+
+## Verdict stamps
+
+Each notice carries one of three verdicts:
+
+- **NO CHANGE** — the claim does not require an engineering change. These notices also appear on the Safe-to-Ignore Ledger so teams can answer questions quickly.
+- **WATCH** — a dated standard, vendor roadmap, or publication to track. Confirm exposure and keep existing plans current; this is not evidence of a deployed cryptographic break.
+- **ACT NOW** — affected environments should begin assessment and coordinated migration planning. It does not mean emergency shutdown or indiscriminate algorithm replacement.
+
+## Permanent IDs
+
+A notice `id` and its `#` anchor (`https://qryptoe.com/notices/#QRYP-2026-001`) are permanent. Once a notice is live, never rename, reuse, or delete its ID. Corrections are never silently overwritten: bump `version`, edit the text, and append an `amendments` entry, then re-run `python3 notices/build_hashes.py`. The [verify-hashes](.github/workflows/verify-hashes.yml) workflow checks `canonical_text` and `sha256` on pushes and pull requests that touch the notice data or hash scripts.
+
 ## Structure
 
 | Path | Purpose |
@@ -17,6 +31,7 @@ The portal is a static, single-page site. The Worker adds one small server featu
 | `notices/README.md` | Portal notes carried over from the original notices folder. |
 | `worker/index.js` | Worker module: copy counter API, static assets for everything else. |
 | `scripts/sync-assets.py` | Copies the served files from `notices/` into `assets/` for deployment. |
+| `scripts/verify_hashes.py` | Stdlib verifier used by the verify-hashes GitHub Actions workflow. |
 | `assets/` | Deployment directory generated from `notices/`. `assets/_headers` holds the header rules; `assets/notices/` is served at `/notices/`. |
 | `wrangler.jsonc` | Worker name, assets binding, `run_worker_first` for `/notices/api/*`, KV binding `COPY_COUNTS`, and the two existing routes. Contains no secrets. |
 | `tests/` | Playwright suites and a curl API check. |
@@ -27,7 +42,7 @@ The portal is a static, single-page site. The Worker adds one small server featu
 
 1. Append an object to `notices/notices.json` with: `id`, `version` (string, e.g. `"1.0"`), `published_at` (`YYYY-MM-DD`), `reviewed_next`, `verdict` (`NO CHANGE`, `WATCH`, or `ACT NOW`), `safe_to_ignore` (boolean), `ignore_reason` (for ledger entries), `title`, `category`, `summary`, `applies_if`, `action_required`, `board_line`, `sources` (`https://` only), `amendments`.
 2. Run `python3 notices/build_hashes.py`. Never type or edit `canonical_text` or `sha256` by hand.
-3. Check with `python3 notices/build_hashes.py --check` (exit 0 when every hash is current).
+3. Check with `python3 notices/build_hashes.py --check` (exit 0 when every hash is current). The same check is run in CI by `python3 scripts/verify_hashes.py`.
 4. Run `python3 scripts/sync-assets.py`, then deploy.
 
 The hash covers exactly: `id, version, published_at, verdict, title, category, summary, applies_if, action_required, board_line, sources, amendments`. It is SHA-256 over canonical JSON (sorted keys, compact separators, UTF-8, non-ASCII preserved).

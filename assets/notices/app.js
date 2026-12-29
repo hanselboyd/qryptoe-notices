@@ -297,6 +297,17 @@
       body.appendChild(amendWrap);
     }
 
+    var historyHref = safeHttpsUrl("https://github.com/hanselboyd/qryptoe-notices/commits/main/notices/notices.json");
+    if (historyHref) {
+      var historyRow = el("p", "revision-history");
+      var historyLink = el("a", "", "View revision history on GitHub →");
+      historyLink.href = historyHref;
+      historyLink.target = "_blank";
+      historyLink.rel = "noopener noreferrer";
+      historyRow.appendChild(historyLink);
+      body.appendChild(historyRow);
+    }
+
     details.appendChild(body);
     card.appendChild(details);
     return card;

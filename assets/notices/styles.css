@@ -179,6 +179,8 @@ a:hover { color: var(--ivory); text-decoration: underline; text-underline-offset
 .verify-status.error { color: var(--act); }
 .amendments { margin: 6px 0 0; }
 .amendments ul { margin: 4px 0 0; padding-left: 20px; }
+.revision-history { margin: 10px 0 0; font-size: 13px; }
+.revision-history a { color: var(--muted); }
 
 .empty-state {
   padding: 28px; text-align: center; color: var(--muted);
@@ -196,6 +198,8 @@ th { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--m
 td { color: var(--sage); background: var(--card); }
 td.mono, td.mono a { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
 tbody tr:last-child td { border-bottom: none; }
+.quiet-link-row { margin: 14px 0 0; font-size: 14px; }
+.quiet-link-row a { color: var(--muted); }
 
 /* Quiet conversion panel */
 .cta-panel {
