@@ -1,3 +1,5 @@
+import { handleReview } from "./reviews.js";
+
 // Qryptoe Cryptographic Notices — Worker for the qryptoe-notices Worker.
 //
 // Serves the static portal from the assets binding (ASSETS) and adds a
@@ -6,7 +8,7 @@
 //   POST /notices/api/event   { "id": "QRYP-YYYY-NNN", "action": "copy_line" | "copy_link" | "cite" }
 //   GET  /notices/api/stats   Authorization: Bearer <STATS_TOKEN>
 //
-// Privacy: no cookies are read or set, and no IP address, User-Agent, or other
+// Copy counter privacy: no cookies are read or set, and no IP address, User-Agent, or other
 // visitor identifier is stored. Only aggregate counters keyed by notice id and
 // action are written to KV.
 //
@@ -224,6 +226,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path.startsWith("/notices/api/review/")) return handleReview(request, env);
     if (path === EVENT_PATH || path === EVENT_PATH + "/") return handleEvent(request, env);
     if (path === STATS_PATH || path === STATS_PATH + "/") return handleStats(request, env);
     if (path === "/notices/api" || path.startsWith("/notices/api/")) {

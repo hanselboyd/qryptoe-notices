@@ -1,3 +1,4 @@
+import { matchesNotice, uniqueIds } from "./integrity.js";
 /* Qryptoe Cryptographic Notices — static, zero-backend renderer.
    All notice data is inserted with createElement/textContent only. */
 (function () {
@@ -5,6 +6,7 @@
 
   var FLASH_MS = 1800;
   var allNotices = [];
+  var catalogVerified = false;
   var activeVerdict = "ALL";
   var searchQuery = "";
 
@@ -117,7 +119,7 @@
         credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: String(noticeId), action: action })
-      }).catch(function () {});
+      }).then(function (response) { return response.text(); }).catch(function () {});
     } catch (_err) {}
   }
 
@@ -241,14 +243,14 @@
         statusSpan.textContent = "Verification unavailable in this browser";
         return;
       }
-      sha256Hex(notice.canonical_text).then(
-        function (computed) {
-          if (computed === sha && sha.length === 64) {
+      matchesNotice(notice, sha256Hex).then(
+        function (matches) {
+          if (matches && uniqueIds(allNotices)) {
             statusSpan.className = "verify-status";
             statusSpan.textContent = "Match verified ✓";
           } else {
             statusSpan.className = "verify-status error";
-            statusSpan.textContent = "Hash mismatch — canonical text does not match the published digest";
+            statusSpan.textContent = "Hash mismatch — check notice fields, IDs and digest";
           }
         },
         function () {
@@ -310,6 +312,7 @@
 
     details.appendChild(body);
     card.appendChild(details);
+    if (catalogVerified && window.QryptoeReview) window.QryptoeReview.mount(card, notice);
     return card;
   }
 
@@ -417,8 +420,10 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     })
-    .then(function (data) {
+    .then(async function (data) {
       allNotices = Array.isArray(data) ? data : [];
+      catalogVerified = uniqueIds(data) &&
+        (await Promise.all(data.map(n => matchesNotice(n, sha256Hex)))).every(Boolean);
       renderNotices();
       renderLedger();
       scrollToHash();

@@ -36,7 +36,7 @@ Seen a cryptography headline that needs a clear verdict? [Submit it here](https:
 
 ## Privacy
 
-The notices page sets no cookies and shows no ads. It counts copy and cite clicks per notice in aggregate only, without storing IP addresses, user agents, or any visitor identifier, and uses Cloudflare Web Analytics for page views.
+The ordinary notices page sets no cookies and shows no ads. An optional community-review feature, disabled by default, uses essential session cookies after voluntary GitHub sign-in; see the [community-review candidate and deployment gates](docs/COMMUNITY-REVIEW.md). It counts copy and cite clicks per notice in aggregate only, without storing IP addresses, user agents, or any visitor identifier, and uses Cloudflare Web Analytics for page views.
 
 ## For maintainers
 
