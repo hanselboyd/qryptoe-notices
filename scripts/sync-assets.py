@@ -11,7 +11,7 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "notices")
 DST = os.path.join(ROOT, "assets")
-SERVED = ("index.html", "styles.css", "app.js", "notices.json")
+SERVED = ("index.html", "styles.css", "app.js", "reviews.js", "notices.json")
 
 os.makedirs(os.path.join(DST, "notices"), exist_ok=True)
 for name in SERVED:

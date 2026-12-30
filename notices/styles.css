@@ -246,3 +246,27 @@ tbody tr:last-child td { border-bottom: none; }
   a { color: #111111 !important; text-decoration: underline; }
   .ledger-section { margin-top: 20pt; }
 }
+
+/* Community review: opt-in, visually subordinate to the editorial notice. */
+.community-review { margin-top: 18px; border-top: 1px solid var(--border); padding: 14px 0 2px; }
+.community-review h3 { font-size: 16px; margin: 0 0 5px; }
+.review-help { font-size: 13px; color: var(--sage); margin: 6px 0; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.review-actions .btn-small { padding: 8px 12px; white-space: normal; }
+.review-form { display: flex; flex-direction: column; gap: 10px; background: var(--raised); padding: 14px; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; }
+.review-form h4 { margin: 0; font-size: 15px; }
+.review-field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--sage); }
+.review-input { box-sizing: border-box; width: 100%; background: var(--bg); color: var(--ivory); border: 1px solid var(--border); border-radius: 5px; font: inherit; padding: 8px; }
+.review-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.review-consent { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--sage); }
+.review-consent input { margin-top: 4px; flex-shrink: 0; }
+.review-primary { background: var(--gold); color: var(--bg); padding: 9px; }
+.review-primary:hover { color: var(--bg); background: var(--ivory); }
+.review-history summary, details.community-review > summary { cursor: pointer; color: var(--gold); font-size: 14px; }
+.review-record { background: var(--raised); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 10px 0; overflow-wrap: anywhere; }
+.review-record p { margin: 5px 0; font-size: 13px; }
+.review-text { white-space: pre-wrap; }
+.review-digest { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+@media print { .community-review { display: none !important; } }
+
+.review-record pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }

@@ -310,6 +310,7 @@
 
     details.appendChild(body);
     card.appendChild(details);
+    if (window.QryptoeReview) window.QryptoeReview.mount(card, notice);
     return card;
   }
 
