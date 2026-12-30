@@ -1,3 +1,4 @@
+import { matchesNotice, uniqueIds } from "../notices/integrity.js";
 // Opt-in GitHub-authenticated community review. No scoring or notice mutations.
 const DEFAULT_ORIGIN = "https://qryptoe.com";
 const ROOT = "/notices/api/review/";
@@ -72,15 +73,15 @@ async function actorFor(req,env) {
 async function notices(env) {
   const r=await env.ASSETS.fetch(new Request(reviewOrigin(env)+"/notices/notices.json"));
   if(!r.ok)throw new HttpError(503,"notice catalog unavailable");
-  const data=await r.json();if(!Array.isArray(data))throw new HttpError(503,"notice catalog unavailable");
+  const data=await r.json();
+  if (!uniqueIds(data) || !(await Promise.all(data.map(n => matchesNotice(n, hash)))).every(Boolean))
+    throw new HttpError(503,"notice integrity unavailable");
   return data;
 }
 async function current(env,id) {
   if(typeof id!=="string"||!ID.test(id))throw new HttpError(400,"invalid notice ID");
   const n=(await notices(env)).find(n=>n.id===id);
   if(!n)throw new HttpError(404,"notice not found");
-  if(!VER.test(n.version)||!HEX.test(n.sha256)||typeof n.canonical_text!=="string"||await hash(n.canonical_text)!==n.sha256)
-    throw new HttpError(503,"notice integrity unavailable");
   return n;
 }
 function text(v,max,min=0) {

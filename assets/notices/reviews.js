@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var root = "/notices/api/review/";
-  var state = fetch(root+"session",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+  var state = api("session").catch(function(){return null;});
   function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
   function button(text,fn){var n=el("button","btn-small",text);n.type="button";n.addEventListener("click",fn);return n;}
   function status(){var n=el("p","review-help","");n.setAttribute("role","status");return n;}

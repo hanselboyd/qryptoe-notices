@@ -10,6 +10,7 @@ const notice=JSON.parse(fs.readFileSync(path.join(base,"notices.json"),"utf8"))[
   const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
   try{
     const page=await browser.newPage({viewport:{width:390,height:844}});
+    let replacement=null;
     let actor={login:"test-developer",editor:false}, enabled=true, submits=[];
     await page.route(origin+"/notices/**",async route=>{
       const u=new URL(route.request().url()), p=u.pathname;
@@ -17,8 +18,9 @@ const notice=JSON.parse(fs.readFileSync(path.join(base,"notices.json"),"utf8"))[
       if(p.includes("/api/review/history"))return route.fulfill({json:{reviews:[{review_id:"fixture",notice_id:notice.id,version:notice.version,sha256:notice.sha256,login:"fixture",response:"challenge",claim_field:"summary",rationale:"<img src=x onerror=alert(1)>",evidence_url:"javascript:alert(1)",proposed_correction:"Fixture only",submitted_at:1760000000,decided_at:1760000100,disposition:"publish"}],next_offset:null}});
       if(p.endsWith("/api/review/submit")){submits.push(route.request().postDataJSON());return route.fulfill({status:201,json:{review_id:"fixture-only"}});}
       if(p.endsWith("/api/event"))return route.fulfill({status:204});
+      if(replacement && p.endsWith("/notices.json"))return route.fulfill({json:[replacement]});
       const file=p==="/notices/"?"index.html":p.slice("/notices/".length);
-      if(!["index.html","styles.css","app.js","reviews.js","notices.json"].includes(file))return route.fulfill({status:404});
+      if(!["index.html","styles.css","app.js","integrity.js","reviews.js","notices.json"].includes(file))return route.fulfill({status:404});
       const type=file.endsWith(".html")?"text/html":file.endsWith(".css")?"text/css":file.endsWith(".js")?"text/javascript":"application/json";
       return route.fulfill({body:fs.readFileSync(path.join(base,file)),contentType:type});
     });
@@ -56,6 +58,18 @@ const notice=JSON.parse(fs.readFileSync(path.join(base,"notices.json"),"utf8"))[
     assert.equal(submits.length,1);
     enabled=false;await page.reload();await card.getByRole("heading",{level:2}).waitFor();
     assert.equal(await card.locator(".community-review").count(),0);
+    enabled=true;
+    actor={login:"test-developer",editor:false};
+    for(const change of [{summary:"Modified fixture"},{version:"99.0"},{sha256:"0".repeat(64)}]){
+      replacement={...notice,...change};
+      await page.reload();
+      await card.locator(".integrity-summary").click();
+      await card.getByRole("button",{name:"Verify hash in browser"}).click();
+      await card.locator(".verify-status.error").waitFor();
+      assert.match(await card.locator(".verify-status").textContent(),/mismatch/i);
+      assert.equal(await page.locator(".community-review").count(),0);
+    }
+    console.log("PASS: altered summary, version and digest block verification and review controls");
     console.log("PASS: challenge form, consent, exact digest, literal hostile text, unsafe link suppression, responsive width, anonymous gating, disabled flag");
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

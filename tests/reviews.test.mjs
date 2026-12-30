@@ -120,3 +120,76 @@ test("replacement login rotates session and concurrent submissions create one re
   assert.deepEqual(replies.map(r=>r.status).sort(),[201,409]);
   assert.equal(db.prepare("SELECT count(*) AS n FROM reviews WHERE github_id='42'").get().n,1);
 });
+
+const fixtureEnv = data => ({...env, ASSETS:{fetch:async()=>Response.json(data)}});
+test("catalog integrity controls", async()=>{
+  const codes=[];
+  for (const change of [{},{summary:"changed"},{version:"99.0"},{canonical_text:"changed"}]) {
+    const e=fixtureEnv([{...notice,...change}]);
+    codes.push((await call("history?id="+notice.id,{e})).status);
+  }
+  assert.deepEqual(codes,[200,503,503,503]);
+});
+
+test("invalid catalogs block history and authenticated submission before any writes",async()=>{
+  const cookie=await login(73,"catalog-tester");
+  const counts=()=>["reviews","review_revisions"].map(table=>
+    db.prepare("SELECT count(*) AS n FROM "+table).get().n);
+  const before=counts();
+  const invalid=async(data,label)=>{
+    const e=fixtureEnv(data);
+    assert.equal((await call("history?id="+notice.id,{e})).status,503,label);
+    assert.equal((await call("submit",{cookie,payload:good,e})).status,503,label);
+    assert.deepEqual(counts(),before,label);
+  };
+  const fields=Object.keys(JSON.parse(notice.canonical_text));
+  assert.equal(fields.length,12);
+  for(const key of fields){
+    const n=structuredClone(notice);
+    if(key==="sources") n.sources[0].label+=" changed";
+    else if(key==="amendments") n.amendments[0].note+=" changed";
+    else if(key==="applies_if") n.applies_if[0]+=" changed";
+    else if(key==="id") n.id="QRYP-2099-999";
+    else if(key==="version") n.version="99.0";
+    else n[key]+=" changed";
+    await invalid([n],key);
+    delete n[key];
+    await invalid([n],"missing "+key);
+  }
+  for(const data of [null,{},[],[null],[notice,null],[notice,notice],
+    [notice,{...catalog[1],summary:"altered sibling"}],
+    [{...notice,sha256:"0".repeat(64)}]])await invalid(data,"bad catalog");
+  for(const canonical_text of ["{","null",notice.canonical_text.replace("{",'{"summary":"duplicate",')]){
+    const sha256=Buffer.from(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canonical_text))).toString("hex");
+    await invalid([{...notice,canonical_text,sha256}],"invalid canonical with matching digest");
+  }
+  for(const n of catalog)await status(call("history?id="+n.id),200);
+  const e={...env,ASSETS:{fetch:async()=>new Response("{")}};
+  await status(call("submit",{cookie,payload:good,e}),503);
+  assert.deepEqual(counts(),before);
+});
+
+test("Python canonicalizer preserves Unicode, escaped strings and nested field ordering",async()=>{
+  const {execFileSync}=await import("node:child_process");
+  const python=String.raw`
+import json, hashlib, sys
+from build_hashes import canonical_text
+n=json.loads(sys.argv[1])
+n['canonical_text']=canonical_text(n)
+n['sha256']=hashlib.sha256(n['canonical_text'].encode('utf-8')).hexdigest()
+print(json.dumps([n]))
+`;
+  function fixture(n){
+    return fixtureEnv(JSON.parse(execFileSync("python3",["-B","-c",python,JSON.stringify(n)],{
+      cwd:new URL("../notices/",import.meta.url),timeout:5000,encoding:"utf8"
+    })));
+  }
+  const n=structuredClone(notice);
+  n.title='Line one\n“quoted” 🎯 e\u0301 \\ "';
+  n.sources=[{url:"https://example.com/",label:"Résumé"}];
+  await status(call("history?id="+n.id,{e:fixture(n)}),200);
+  for(const change of [{sources:[null]},{amendments:[{date:1}]},{applies_if:[false]},
+    {version:[n.version]},{title:null},{sources:[{...n.sources[0],extra:"unexpected"}]}]){
+    await status(call("history?id="+n.id,{e:fixture({...n,...change})}),503);
+  }
+});
